@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dummy Question Paper</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            {% comment %} background-color: #f4f4f4; {% endcomment %}
+        }
+        .container {
+            width: 80%;
+            margin: 0 auto;
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        .section {
+            margin-bottom: 30px;
+        }
+        .section h2 {
+            font-size: 24px;
+            color: #444;
+        }
+        .question {
+            margin: 10px 0;
+        }
+        .question p {
+            font-size: 18px;
+            margin: 5px 0;
+        }
+        .options {
+            margin-left: 20px;
+        }
+        .options label {
+            font-size: 18px;
+            display: block;
+        }
+        .instructions {
+            margin-bottom: 20px;
+            font-size: 16px;
+            background-color: #f9f9f9;
+            padding: 10px;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+        .button-container {
+            text-align: center;
+            margin-top: 20px;
+        }
+        .submit-button {
+            background-color: #4CAF50;
+            color: white;
+            font-size: 18px;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .submit-button:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Dummy Question Paper</h1>
+        
+        <div class="instructions">
+            <strong>Instructions:</strong>
+            <ul>
+                <li>The exam consists of 4 sections.</li>
+                <li>Answer all questions.</li>
+                <li>Each section is of equal marks.</li>
+                <li>Read the questions carefully before answering.</li>
+            </ul>
+        </div>
+
+        <!-- Section A: MCQs -->
+        <div class="section">
+            <h2>Section A: Multiple Choice Questions (MCQs) - 10 Marks</h2>
+            <div class="question">
+                <p>1. What is the capital of France?</p>
+                <div class="options">
+                    <label><input type="radio" name="q1"> a) Berlin</label>
+                    <label><input type="radio" name="q1"> b) Madrid</label>
+                    <label><input type="radio" name="q1"> c) Paris</label>
+                    <label><input type="radio" name="q1"> d) Rome</label>
+                </div>
+            </div>
+
+            <div class="question">
+                <p>2. Which of the following is the largest continent?</p>
+                <div class="options">
+                    <label><input type="radio" name="q2"> a) Africa</label>
+                    <label><input type="radio" name="q2"> b) Asia</label>
+                    <label><input type="radio" name="q2"> c) Europe</label>
+                    <label><input type="radio" name="q2"> d) North America</label>
+                </div>
+            </div>
+
+            <!-- Add more MCQs here -->
+
+        </div>
+
+        <!-- Section B: True/False -->
+        <div class="section">
+            <h2>Section B: True/False Questions - 10 Marks</h2>
+            <div class="question">
+                <p>1. The Earth revolves around the Sun.</p>
+                <div class="options">
+                    <label><input type="radio" name="q3"> True</label>
+                    <label><input type="radio" name="q3"> False</label>
+                </div>
+            </div>
+
+            <div class="question">
+                <p>2. The square root of 16 is 5.</p>
+                <div class="options">
+                    <label><input type="radio" name="q4"> True</label>
+                    <label><input type="radio" name="q4"> False</label>
+                </div>
+            </div>
+
+            <!-- Add more True/False questions here -->
+
+        </div>
+
+        <!-- Section C: Short Answer -->
+        <div class="section">
+            <h2>Section C: Short Answer Questions - 15 Marks</h2>
+            <div class="question">
+                <p>1. What is photosynthesis?</p>
+                <textarea rows="4" style="width: 100%;" placeholder="Write your answer here..."></textarea>
+            </div>
+
+            <div class="question">
+                <p>2. Explain the term 'Artificial Intelligence'.</p>
+                <textarea rows="4" style="width: 100%;" placeholder="Write your answer here..."></textarea>
+            </div>
+
+            <!-- Add more short answer questions here -->
+
+        </div>
+
+        <!-- Section D: Long Answer -->
+        <div class="section">
+            <h2>Section D: Long Answer Questions - 15 Marks</h2>
+            <div class="question">
+                <p>1. Discuss the impact of climate change on the environment.</p>
+                <textarea rows="6" style="width: 100%;" placeholder="Write your answer here..."></textarea>
+            </div>
+
+            <div class="question">
+                <p>2. Write an essay on the importance of healthy eating habits.</p>
+                <textarea rows="6" style="width: 100%;" placeholder="Write your answer here..."></textarea>
+            </div>
+
+            <!-- Add more long answer questions here -->
+
+        </div>
+
+        <div class="button-container">
+            <button class="submit-button" onclick="alert('Exam Submitted!')">Submit Exam</button>
+        </div>
+    </div>
+</body>
+</html>

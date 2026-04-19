@@ -1,0 +1,251 @@
+{% comment %} <!DOCTYPE html>
+<html>
+<head>
+    <title>Exam Failed</title>
+</head>
+<body style="background-color: #ffcccc; text-align: center;">
+    <h1>❌ You are failed!</h1>
+    <p>Abnormal activity was detected during your exam.</p>
+</body>
+</html> {% endcomment %}
+
+
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exam Not Passed - ExamGuard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <style>
+        /* Custom styles for background, failure section, and heading */
+        .bg-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('/static/hero-bg.jpg') no-repeat center center/cover;
+            opacity: 0.2;
+            z-index: -1;
+        }
+        .failure-container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 10;
+            min-height: 300px;
+        }
+        .home-button {
+            transition: all 0.3s ease;
+        }
+        .home-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        .heading {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(to right, #1e40af, #60a5fa);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            position: relative;
+            display: inline-block;
+        }
+        .heading::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60%;
+            height: 4px;
+            background: linear-gradient(to right, #1e40af, #60a5fa);
+            border-radius: 2px;
+            animation: glow 2s ease-in-out infinite;
+        }
+        @keyframes glow {
+            0% { box-shadow: 0 0 5px rgba(30, 64, 175, 0.5); }
+            50% { box-shadow: 0 0 15px rgba(30, 64, 175, 0.8); }
+            100% { box-shadow: 0 0 5px rgba(30, 64, 175, 0.5); }
+        }
+        .tip-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .tip-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 16px rgba(30, 64, 175, 0.3);
+        }
+        /* Fallback for visibility */
+        .failure-container, .home-button, .heading, nav, .tip-card {
+            display: block !important;
+            opacity: 1 !important;
+        }
+        /* Logo styling */
+        .logo-img {
+            height: 40px;
+            width: auto;
+        }
+        /* Particle animation */
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .particle {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            animation: float 10s infinite linear;
+        }
+        @keyframes float {
+            0% { transform: translateY(0); opacity: 0.5; }
+            50% { opacity: 0.8; }
+            100% { transform: translateY(-100vh); opacity: 0; }
+        }
+        /* Responsive adjustments */
+        @media (max-width: 640px) {
+            .home-button {
+                font-size: 0.9rem;
+                padding: 8px 16px;
+            }
+            .heading {
+                font-size: 1.875rem;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-100 font-sans">
+    <!-- Navigation Bar (Homepage Style) -->
+    {% comment %} <nav class="bg-blue-900 text-white py-4 sticky top-0 z-50 shadow-lg">
+        <div class="container mx-auto flex items-center justify-between px-6">
+            <div class="flex items-center space-x-2">
+                <img src="{% static 'shield-icon.png' %}" alt="ExamGuard Logo" class="logo-img">
+                <span class="text-2xl font-bold">ExamGuard</span>
+            </div>
+            <div class="hidden md:flex space-x-6">
+                <a href="/" class="hover:text-blue-300">Home</a>
+                <a href="/about" class="hover:text-blue-300">About</a>
+                <a href="/register" class="hover:text-blue-300">Registration</a>
+                <a href="/login" class="hover:text-blue-300">Login</a>
+                <a href="/admin" class="bg-yellow-500 text-black px-4 py-2 rounded hover:bg-yellow-600 font-semibold">Administrator Portal</a>
+            </div>
+        </div>
+    </nav> {% endcomment %}
+
+    <!-- Main Section -->
+    <section class="relative min-h-screen bg-blue-900 text-white py-12 pt-20">
+        <div class="bg-overlay"></div>
+        <div class="particles">
+            <!-- Particle elements for animation -->
+            <div class="particle" style="left: 10%; animation-delay: 0s;"></div>
+            <div class="particle" style="left: 30%; animation-delay: 2s;"></div>
+            <div class="particle" style="left: 50%; animation-delay: 4s;"></div>
+            <div class="particle" style="left: 70%; animation-delay: 6s;"></div>
+            <div class="particle" style="left: 90%; animation-delay: 8s;"></div>
+        </div>
+        <div class="container mx-auto px-6">
+            <!-- Failure Hero -->
+            <div class="failure-container p-8 rounded-lg shadow-lg text-center mb-12">
+                <h1 class="heading text-4xl font-bold mb-4">❌ Exam Not Passed</h1>
+                <p class="text-lg text-gray-800 mb-4">Abnormal activity was detected during your exam.</p>
+                <p class="text-xl font-semibold text-gray-800 mb-6">Don't give up! Every challenge is a chance to grow.</p>
+                <p class="text-gray-600 mb-8 max-w-2xl mx-auto">We encourage you to review the exam guidelines and try again. Your effort and determination will lead to success!</p>
+                <a href="/" class="home-button bg-yellow-500 text-black px-6 py-3 rounded-lg font-semibold hover:bg-yellow-600 text-lg">Go to Home</a>
+            </div>
+            <!-- Motivational Tips -->
+            <h2 class="text-2xl font-semibold text-white text-center mb-8">Tips for Success</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="tip-card bg-white p-6 rounded-lg shadow-md text-center">
+                    <div class="text-4xl mb-4">📖</div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-2">Review Guidelines</h3>
+                    <p class="text-gray-600">Familiarize yourself with exam rules to ensure a smooth experience.</p>
+                </div>
+                <div class="tip-card bg-white p-6 rounded-lg shadow-md text-center">
+                    <div class="text-4xl mb-4">📚</div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-2">Practice Regularly</h3>
+                    <p class="text-gray-600">Consistent preparation builds confidence and improves performance.</p>
+                </div>
+                <div class="tip-card bg-white p-6 rounded-lg shadow-md text-center">
+                    <div class="text-4xl mb-4">🎯</div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-2">Stay Focused</h3>
+                    <p class="text-gray-600">Minimize distractions to maintain integrity during the exam.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-blue-900 text-white py-6">
+        <div class="container mx-auto text-center px-6">
+            <p>© 2025 ExamGuard. All rights reserved.</p>
+            <div class="flex justify-center space-x-4 mt-4">
+                <a href="#" class="hover:text-blue-300">Privacy Policy</a>
+                <a href="#" class="hover:text-blue-300">Terms of Service</a>
+                <a href="#" class="hover:text-blue-300">Contact Us</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- GSAP Animations -->
+    <script>
+        // Ensure container, heading, and nav are visible
+        document.querySelector('.failure-container').style.opacity = '1';
+        document.querySelector('.heading').style.opacity = '1';
+        document.querySelector('nav').style.opacity = '1';
+        console.log('Exam failed page loaded'); // Debug: Confirm page load
+
+        // Heading letter-by-letter animation
+        const heading = document.querySelector('.heading');
+        heading.innerHTML = heading.textContent.replace(/\S/g, '<span class="letter">$&</span>');
+        gsap.from(".letter", {
+            duration: 0.8,
+            opacity: 0,
+            y: 20,
+            stagger: 0.05,
+            ease: "power2.out"
+        });
+
+        // Failure container animation
+        gsap.from(".failure-container", {
+            duration: 1,
+            y: 50,
+            opacity: 0,
+            ease: "power2.out"
+        });
+
+        // Button and text animation
+        gsap.from(".home-button, .failure-container p", {
+            duration: 0.8,
+            y: 30,
+            opacity: 0,
+            stagger: 0.2,
+            ease: "power2.out",
+            delay: 0.5
+        });
+
+        // Tips cards animation
+        gsap.from(".tip-card", {
+            duration: 0.8,
+            y: 30,
+            opacity: 0,
+            stagger: 0.1,
+            ease: "power2.out",
+            delay: 1
+        });
+
+        // Navigation bar animation
+        gsap.from("nav", {
+            duration: 1,
+            y: -50,
+            opacity: 0,
+            ease: "power2.out"
+        });
+    </script>

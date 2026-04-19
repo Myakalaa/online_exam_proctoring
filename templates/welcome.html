@@ -1,0 +1,256 @@
+{% comment %} <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome</title>
+</head>
+<body>
+    <h1>Welcome, {{ name }}</h1>
+    <p>Roll Number: {{ rollno }}</p>
+    <button onclick="window.location.href='{% url 'start_exam' %}'">Start Exam</button>
+    <br><br>
+
+
+
+</body>
+</html> {% endcomment %}
+
+
+
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome - ExamGuard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <style>
+        /* Custom styles for background, welcome section, and heading */
+        .bg-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('/static/hero-bg.jpg') no-repeat center center/cover;
+            opacity: 0.2;
+            z-index: -1;
+        }
+        .welcome-container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 10;
+            min-height: 300px;
+        }
+        .action-button, .logout-button {
+            transition: all 0.3s ease;
+        }
+        .action-button:hover, .logout-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        .heading {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(to right, #1e40af, #60a5fa);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            position: relative;
+            display: inline-block;
+        }
+        .heading::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60%;
+            height: 4px;
+            background: linear-gradient(to right, #1e40af, #60a5fa);
+            border-radius: 2px;
+            animation: glow 2s ease-in-out infinite;
+        }
+        @keyframes glow {
+            0% { box-shadow: 0 0 5px rgba(30, 64, 175, 0.5); }
+            50% { box-shadow: 0 0 15px rgba(30, 64, 175, 0.8); }
+            100% { box-shadow: 0 0 5px rgba(30, 64, 175, 0.5); }
+        }
+        .feature-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .feature-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 16px rgba(30, 64, 175, 0.3);
+        }
+        /* Fallback for visibility */
+        .welcome-container, .action-button, .logout-button, .heading, nav, .feature-card {
+            display: block !important;
+            opacity: 1 !important;
+        }
+        /* Logo styling */
+        .logo-img {
+            height: 40px;
+            width: auto;
+        }
+        /* Particle animation */
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .particle {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            animation: float 10s infinite linear;
+        }
+        @keyframes float {
+            0% { transform: translateY(0); opacity: 0.5; }
+            50% { opacity: 0.8; }
+            100% { transform: translateY(-100vh); opacity: 0; }
+        }
+        /* Responsive adjustments */
+        @media (max-width: 640px) {
+            .action-button, .logout-button {
+                font-size: 0.9rem;
+                padding: 8px 16px;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-100 font-sans">
+    <!-- Navigation Bar (Homepage Style) -->
+    <nav class="bg-blue-900 text-white py-4 sticky top-0 z-50 shadow-lg">
+        <div class="container mx-auto flex items-center justify-between px-6">
+            <div class="flex items-center space-x-2">
+                <img src="{% static 'logo.jpeg' %}" alt="ExamGuard Logo" class="logo-img">
+                <span class="text-2xl font-bold">ExamGuard</span>
+            </div>
+
+                <a href="/" class="bg-yellow-500 text-black px-4 py-2 rounded hover:bg-yellow-600 font-semibold">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Section -->
+    <section class="relative min-h-screen bg-blue-900 text-white py-12 pt-20">
+        <div class="bg-overlay"></div>
+        <div class="particles">
+            <!-- Particle elements for animation -->
+            <div class="particle" style="left: 10%; animation-delay: 0s;"></div>
+            <div class="particle" style="left: 30%; animation-delay: 2s;"></div>
+            <div class="particle" style="left: 50%; animation-delay: 4s;"></div>
+            <div class="particle" style="left: 70%; animation-delay: 6s;"></div>
+            <div class="particle" style="left: 90%; animation-delay: 8s;"></div>
+        </div>
+        <div class="container mx-auto px-6">
+            <!-- Welcome Hero -->
+            <div class="welcome-container p-8 rounded-lg shadow-lg text-center mb-12">
+                <h1 class="heading text-4xl font-bold mb-4">Welcome, {{ name|default:"User" }}</h1>
+                <p class="text-lg text-gray-800 mb-4">Roll Number: <span class="font-semibold">{{ rollno|default:"N/A" }}</span></p>
+                <h2 class="text-2xl font-semibold text-gray-800 mb-6">Get Ready to Excel with ExamGuard!</h2>
+                <p class="text-gray-600 mb-8 max-w-2xl mx-auto">Experience a secure, proctored exam environment with real-time monitoring and advanced face recognition technology. Start your exam with confidence.</p>
+                <div class="flex justify-center space-x-4">
+                    <button onclick="window.location.href='{% url 'start_exam' %}'" class="action-button bg-yellow-500 text-black px-6 py-3 rounded-lg font-semibold hover:bg-yellow-600 text-lg">Start Exam</button>
+                    {% comment %} <a href="/exam" class="logout-button bg-yellow-500 text-black px-6 py-3 rounded-lg font-semibold hover:bg-yellow-600 text-lg">exam</a> {% endcomment %}
+                </div>
+            </div>
+            <!-- Feature Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="feature-card bg-white p-6 rounded-lg shadow-md text-center">
+                    <div class="text-4xl mb-4">👁️‍🗨️</div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-2">Real-Time Monitoring</h3>
+                    <p class="text-gray-600">Our advanced proctoring ensures a fair exam environment with live monitoring.</p>
+                </div>
+                <div class="feature-card bg-white p-6 rounded-lg shadow-md text-center">
+                    <div class="text-4xl mb-4">🔒</div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-2">Secure Environment</h3>
+                    <p class="text-gray-600">Face recognition and activity tracking prevent malpractice during exams.</p>
+                </div>
+                <div class="feature-card bg-white p-6 rounded-lg shadow-md text-center">
+                    <div class="text-4xl mb-4">🖥️</div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-2">User-Friendly Interface</h3>
+                    <p class="text-gray-600">Navigate exams effortlessly with our intuitive and responsive design.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-blue-900 text-white py-6">
+        <div class="container mx-auto text-center px-6">
+            <p>© 2025 ExamGuard. All rights reserved.</p>
+            <div class="flex justify-center space-x-4 mt-4">
+                <a href="#" class="hover:text-blue-300">Privacy Policy</a>
+                <a href="#" class="hover:text-blue-300">Terms of Service</a>
+                <a href="#" class="hover:text-blue-300">Contact Us</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- GSAP Animations -->
+    <script>
+        // Ensure container, heading, and nav are visible
+        document.querySelector('.welcome-container').style.opacity = '1';
+        document.querySelector('.heading').style.opacity = '1';
+        document.querySelector('nav').style.opacity = '1';
+        console.log('Welcome page loaded for:', '{{ name }}'); // Debug: Check user
+
+        // Heading letter-by-letter animation
+        const heading = document.querySelector('.heading');
+        heading.innerHTML = heading.textContent.replace(/\S/g, '<span class="letter">$&</span>');
+        gsap.from(".letter", {
+            duration: 0.8,
+            opacity: 0,
+            y: 20,
+            stagger: 0.05,
+            ease: "power2.out"
+        });
+
+        // Welcome container animation
+        gsap.from(".welcome-container", {
+            duration: 1,
+            y: 50,
+            opacity: 0,
+            ease: "power2.out"
+        });
+
+        // Buttons and text animation
+        gsap.from(".action-button, .logout-button, .welcome-container p, .welcome-container h2", {
+            duration: 0.8,
+            y: 30,
+            opacity: 0,
+            stagger: 0.2,
+            ease: "power2.out",
+            delay: 0.5
+        });
+
+        // Feature cards animation
+        gsap.from(".feature-card", {
+            duration: 0.8,
+            y: 30,
+            opacity: 0,
+            stagger: 0.1,
+            ease: "power2.out",
+            delay: 1
+        });
+
+        // Navigation bar animation
+        gsap.from("nav", {
+            duration: 1,
+            y: -50,
+            opacity: 0,
+            ease: "power2.out"
+        });
+    </script>
+
+    

@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Login - ExamGuard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <style>
+        .bg-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100vh;
+            width: 100vw;
+            background: url("{% static 'hero-bg.jpg' %}") no-repeat center center/cover;
+            opacity: 0.3;
+            z-index: -1;
+        }
+        .heading {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(to right, #1e40af, #60a5fa);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            position: relative;
+            display: inline-block;
+        }
+        .heading::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60%;
+            height: 4px;
+            background: linear-gradient(to right, #1e40af, #60a5fa);
+            border-radius: 2px;
+            animation: glow 2s ease-in-out infinite;
+        }
+        @keyframes glow {
+            0% { box-shadow: 0 0 5px rgba(30, 64, 175, 0.5); }
+            50% { box-shadow: 0 0 15px rgba(30, 64, 175, 0.8); }
+            100% { box-shadow: 0 0 5px rgba(30, 64, 175, 0.5); }
+        }
+    </style>
+</head>
+<body class="bg-blue-900 text-white relative min-h-screen font-sans">
+
+    <!-- Background Overlay -->
+    <div class="bg-overlay"></div>
+
+    <!-- Navigation -->
+    <nav class="bg-blue-950 py-4 px-6 shadow-md flex justify-between items-center">
+        <div class="flex items-center gap-3">
+            <img src="{% static 'shield-icon.png' %}" alt="Logo" class="h-8">
+            <span class="text-2xl font-bold">ExamGuard</span>
+        </div>
+            <div class="hidden md:flex items-center space-x-6">
+                <a href="{% url 'home' %}" class="hover:text-blue-300">Home</a>
+                <a href="/register" class="bg-blue-600 px-4 py-2 rounded hover:bg-blue-700">Register</a>
+                <a href="/login" class="bg-orange-500 text-black px-4 py-2 rounded hover:bg-pink-600">Login</a>
+                <a href="/adminlogin" class="bg-pink-500 text-black px-4 py-2 rounded hover:bg-pink-600">Administrator</a>
+                <a href="/admin" class="bg-yellow-500 text-black px-4 py-2 rounded hover:bg-yellow-600">Database</a>
+        </div>
+    </nav>
+
+    <!-- Login Section -->
+    <section class="flex items-center justify-center py-20 px-4">
+        <div class="bg-white text-black p-8 rounded-xl shadow-2xl max-w-md w-full relative z-10">
+            <h2 class="heading text-3xl font-extrabold text-center mb-8">User Login</h2>
+
+            {% if error %}
+                <p class="text-red-600 text-center mb-4">{{ error }}</p>
+            {% endif %}
+
+            <form method="POST" class="space-y-6">
+                {% csrf_token %}
+
+                <div class="text-center">
+                    <video id="webcam" class="rounded shadow-md mb-4" autoplay playsinline width="300" height="220"></video>
+                    <canvas id="canvas" width="300" height="220" class="hidden"></canvas>
+                    <input type="hidden" name="captured_image" id="captured_image">
+                </div>
+
+                <div class="flex justify-between gap-4">
+                    <button type="button" onclick="capture()" class="w-1/2 bg-blue-700 text-white py-2 rounded hover:bg-blue-800 transition-all">📷 Capture</button>
+                    <button type="submit" class="w-1/2 bg-yellow-500 text-black py-2 rounded hover:bg-yellow-600 transition-all">Login</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-blue-950 py-6 text-center text-sm">
+        <p>© 2025 ExamGuard. All rights reserved.</p>
+        <div class="mt-2 space-x-4">
+            <a href="#" class="hover:text-yellow-400">Privacy</a>
+            <a href="#" class="hover:text-yellow-400">Terms</a>
+            <a href="#" class="hover:text-yellow-400">Contact</a>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        const webcam = document.getElementById('webcam');
+        const canvas = document.getElementById('canvas');
+        const capturedInput = document.getElementById('captured_image');
+
+        navigator.mediaDevices.getUserMedia({ video: true })
+            .then(stream => {
+                webcam.srcObject = stream;
+            })
+            .catch(err => {
+                alert('Please allow camera access.');
+                console.error(err);
+            });
+
+        function capture() {
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(webcam, 0, 0, canvas.width, canvas.height);
+            capturedInput.value = canvas.toDataURL('image/jpeg');
+            alert("Face captured! Now click Login.");
+        }
+
+        // GSAP animations
+        gsap.from(".heading span", {
+            opacity: 0,
+            y: 30,
+            stagger: 0.05,
+            duration: 1,
+            ease: "power2.out"
+        });
+
+        // Apply span wrapping for heading animation
+        const heading = document.querySelector('.heading');
+        heading.innerHTML = heading.textContent.replace(/\S/g, "<span class='inline-block'>$&</span>");
+    </script>
+
+</body>
+</html>
+{% comment %} 
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Login - ExamGuard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <style>
+        /* Custom styles for background, form, and heading */
+        .bg-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('/static/hero-bg.jpg') no-repeat center center/cover;
+            opacity: 0.2;
+            z-index: -1;
+        }
+        .login-form {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 10;
+            min-height: 300px;
+        }
+        .form-button {
+            transition: all 0.3s ease;
+        }
+        .form-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        .heading {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(to right, #1e40af, #60a5fa);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            position: relative;
+            display: inline-block;
+        }
+        .heading::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60%;
+            height: 4px;
+            background: linear-gradient(to right, #1e40af, #60a5fa);
+            border-radius: 2px;
+            animation: glow 2s ease-in-out infinite;
+        }
+        @keyframes glow {
+            0% { box-shadow: 0 0 5px rgba(30, 64, 175, 0.5); }
+            50% { box-shadow: 0 0 15px rgba(30, 64, 175, 0.8); }
+            100% { box-shadow: 0 0 5px rgba(30, 64, 175, 0.5); }
+        }
+        .login-form, .form-button, .heading, nav, video, canvas {
+            display: block !important;
+            opacity: 1 !important;
+        }
+        /* Logo styling */
+        .logo-img {
+            height: 40px;
+            width: auto;
+        }
+        /* Webcam and canvas styling */
+        .webcam {
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        /* Responsive adjustments */
+        @media (max-width: 640px) {
+            .webcam {
+                width: 280px;
+                height: 210px;
+            }
+            .form-button {
+                font-size: 0.9rem;
+                padding: 8px 16px;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-100 font-sans">
+    <!-- Navigation Bar (Homepage Style) -->
+    <nav class="bg-blue-900 text-white py-4 sticky top-0 z-50 shadow-lg">
+        <div class="container mx-auto flex items-center justify-between px-6">
+            <div class="flex items-center space-x-2">
+                <img src="{% static 'shield-icon.png' %}" alt="ExamGuard Logo" class="logo-img">
+                <span class="text-2xl font-bold">ExamGuard</span>
+            </div>
+            <div class="hidden md:flex space-x-6">
+                <a href="/" class="hover:text-blue-300">Home</a>
+                <a href="/about" class="hover:text-blue-300">About</a>
+                <a href="/register" class="hover:text-blue-300">Registration</a>
+                <a href="/login" class="hover:text-blue-300 font-semibold">Login</a>
+                <a href="/admin" class="bg-yellow-500 text-black px-4 py-2 rounded hover:bg-yellow-600 font-semibold">Administrator Portal</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Section -->
+    <section class="relative min-h-screen flex items-center justify-center bg-blue-900 text-white pt-20">
+        <div class="bg-overlay"></div>
+        <div class="container mx-auto px-6">
+            <div class="max-w-md mx-auto login-form p-8 rounded-lg shadow-lg text-center">
+                <h2 class="heading text-4xl font-bold mb-6">User Login</h2>
+                {% if error %}
+                    <p class="text-red-600 text-center mb-4">{{ error }}</p>
+                {% endif %}
+                <form method="POST" class="space-y-6">
+                    {% csrf_token %}
+                    <div class="text-center">
+                        <video id="webcam" class="webcam mx-auto" autoplay playsinline width="320" height="240"></video>
+                        <canvas id="canvas" width="320" height="240" class="hidden"></canvas>
+                        <img id="preview" class="mx-auto mt-4 webcam rounded shadow-lg hidden" width="320" height="240" />
+                        <input type="hidden" name="captured_image" id="captured_image">
+                    </div>
+                    <div class="flex justify-center space-x-4">
+                        <button type="button" onclick="capture()" class="form-button bg-yellow-500 text-black px-4 py-2 rounded font-semibold hover:bg-yellow-600">📷 Capture</button>
+                        <button type="submit" class="form-button bg-yellow-500 text-black px-4 py-2 rounded font-semibold hover:bg-yellow-600">Login</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-blue-900 text-white py-6">
+        <div class="container mx-auto text-center px-6">
+            <p>© 2025 ExamGuard. All rights reserved.</p>
+            <div class="flex justify-center space-x-4 mt-4">
+                <a href="#" class="hover:text-blue-300">Privacy Policy</a>
+                <a href="#" class="hover:text-blue-300">Terms of Service</a>
+                <a href="#" class="hover:text-blue-300">Contact Us</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- GSAP Animations and Webcam Script -->
+    <script>
+        // Ensure form, heading, and nav are visible
+        document.querySelector('.login-form').style.opacity = '1';
+        document.querySelector('.heading').style.opacity = '1';
+        document.querySelector('nav').style.opacity = '1';
+        console.log('Webcam initialized:', document.querySelector('#webcam')); // Debug: Check webcam
+
+        // Heading letter-by-letter animation
+        const heading = document.querySelector('.heading');
+        heading.innerHTML = heading.textContent.replace(/\S/g, '<span class="letter">$&</span>');
+        gsap.from(".letter", {
+            duration: 0.8,
+            opacity: 0,
+            y: 20,
+            stagger: 0.05,
+            ease: "power2.out"
+        });
+
+        // Form container animation
+        gsap.from(".login-form", {
+            duration: 1,
+            y: 50,
+            opacity: 0,
+            ease: "power2.out"
+        });
+
+        // Buttons and webcam animation
+        gsap.from(".form-button, #webcam", {
+            duration: 0.8,
+            y: 30,
+            opacity: 0,
+            stagger: 0.2,
+            ease: "power2.out",
+            delay: 0.5
+        });
+
+        // Navigation bar animation
+        gsap.from("nav", {
+            duration: 1,
+            y: -50,
+            opacity: 0,
+            ease: "power2.out"
+        });
+
+        // Webcam capture functionality
+        const webcam = document.getElementById('webcam');
+        const canvas = document.getElementById('canvas');
+        const capturedInput = document.getElementById('captured_image');
+        const preview = document.getElementById('preview');
+
+        navigator.mediaDevices.getUserMedia({ video: true })
+            .then(stream => {
+                webcam.srcObject = stream;
+                console.log('Webcam stream started'); // Debug: Confirm stream
+            })
+            .catch(err => {
+                console.error('Webcam error:', err);
+                alert('Failed to access webcam. Please ensure camera access is allowed.');
+            });
+
+        function capture() {
+            const context = canvas.getContext('2d');
+            context.drawImage(webcam, 0, 0, canvas.width, canvas.height);
+            const dataURL = canvas.toDataURL('image/jpeg');
+
+            capturedInput.value = dataURL;
+
+            // Display captured image
+            preview.src = dataURL;
+            preview.classList.remove('hidden');
+
+            alert('Face captured successfully. Now click Login.');
+        }
+    </script>
+</body>
+</html> {% endcomment %}

@@ -1,0 +1,248 @@
+{% comment %} <!-- templates/register.html -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register</title>
+</head>
+<body>
+    <h2>User Registration</h2>
+    <form id="registerForm" method="POST">
+        {% csrf_token %}
+        <label>Name:</label><input type="text" name="name" required><br>
+        <label>Roll No:</label><input type="text" name="rollno" required><br>
+        <label>Gender:</label><input type="text" name="gender" required><br>
+
+        <video id="webcam" autoplay playsinline width="320" height="240"></video><br>
+        <canvas id="canvas" width="320" height="240" style="display: none;"></canvas>
+        <input type="hidden" name="captured_image" id="captured_image">
+        <button type="button" onclick="capture()">📷 Capture</button>
+        <button type="submit">Register</button>
+    </form>
+
+    <script>
+        const webcam = document.getElementById('webcam');
+        const canvas = document.getElementById('canvas');
+        const capturedInput = document.getElementById('captured_image');
+
+        navigator.mediaDevices.getUserMedia({ video: true })
+            .then(stream => {
+                webcam.srcObject = stream;
+            });
+
+        function capture() {
+            const context = canvas.getContext('2d');
+            context.drawImage(webcam, 0, 0, canvas.width, canvas.height);
+            const dataURL = canvas.toDataURL('image/jpeg');
+            capturedInput.value = dataURL;
+            alert("Face captured successfully. Now click Register.");
+        }
+    </script>
+</body>
+</html> {% endcomment %}
+
+
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>User Registration - ExamGuard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <style>
+    .bg-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('/static/hero-bg.jpg') no-repeat center center/cover;
+      opacity: 0.2;
+      z-index: -1;
+    }
+    .register-form {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      z-index: 10;
+      min-height: 400px;
+    }
+    .form-input:focus {
+      border-color: #1e40af;
+      box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.2);
+    }
+    .form-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+    .heading {
+      font-family: 'Montserrat', sans-serif;
+      background: linear-gradient(to right, #1e40af, #60a5fa);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      position: relative;
+      display: inline-block;
+    }
+    .heading::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60%;
+      height: 4px;
+      background: linear-gradient(to right, #1e40af, #60a5fa);
+      border-radius: 2px;
+      animation: glow 2s ease-in-out infinite;
+    }
+    @keyframes glow {
+      0% { box-shadow: 0 0 5px rgba(30, 64, 175, 0.5); }
+      50% { box-shadow: 0 0 15px rgba(30, 64, 175, 0.8); }
+      100% { box-shadow: 0 0 5px rgba(30, 64, 175, 0.5); }
+    }
+    .logo-img {
+      height: 40px;
+      width: auto;
+    }
+    .webcam-container video,
+    .captured-preview {
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    }
+    .captured-preview {
+      margin-top: 1rem;
+      max-width: 320px;
+      border: 2px solid #1e40af;
+    }
+  </style>
+</head>
+<body class="bg-gray-100 font-sans">
+  <!-- Navigation -->
+  <nav class="bg-blue-900 text-white py-4 sticky top-0 z-50 shadow-lg">
+    <div class="container mx-auto flex items-center justify-between px-6">
+      <div class="flex items-center space-x-2">
+        <img src="{% static 'shield-icon.png' %}" alt="ExamGuard Logo" class="logo-img">
+        <span class="text-2xl font-bold">ExamGuard</span>
+      </div>
+            <div class="hidden md:flex items-center space-x-6">
+                <a href="{% url 'home' %}" class="hover:text-blue-300">Home</a>
+                <a href="/register" class="bg-blue-600 px-4 py-2 rounded hover:bg-blue-700">Register</a>
+                <a href="/login" class="bg-orange-500 text-black px-4 py-2 rounded hover:bg-pink-600">Login</a>
+                <a href="/adminlogin" class="bg-pink-500 text-black px-4 py-2 rounded hover:bg-pink-600">Administrator</a>
+                <a href="/admin" class="bg-yellow-500 text-black px-4 py-2 rounded hover:bg-yellow-600">Database</a>
+                
+
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Section -->
+  <section class="relative min-h-screen flex items-center justify-center bg-blue-900 text-white pt-20">
+    <div class="bg-overlay"></div>
+    <div class="container mx-auto px-6">
+      <div class="max-w-lg mx-auto register-form p-8 rounded-lg shadow-lg text-center">
+        <h2 class="heading text-4xl font-bold mb-6">User Registration</h2>
+        <form id="registerForm" method="POST" class="space-y-6">
+          {% csrf_token %}
+          <div>
+            <label for="name" class="block text-left text-gray-800 font-semibold">Name</label>
+            <input type="text" id="name" name="name" placeholder="Enter your name" class="form-input w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none text-gray-800" required>
+          </div>
+          <div>
+            <label for="rollno" class="block text-left text-gray-800 font-semibold">Roll No</label>
+            <input type="text" id="rollno" name="rollno" placeholder="Enter your roll number" class="form-input w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none text-gray-800" required>
+          </div>
+          <div>
+            <label for="gender" class="block text-left text-gray-800 font-semibold">Gender</label>
+            <input type="text" id="gender" name="gender" placeholder="Enter your gender" class="form-input w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none text-gray-800" required>
+          </div>
+          <!-- Webcam & Preview -->
+          <div class="text-center webcam-container mt-6">
+            <video id="webcam" class="mx-auto" autoplay playsinline width="320" height="240"></video>
+            <canvas id="canvas" width="320" height="240" class="hidden"></canvas>
+            <img id="capturedPreview" class="captured-preview mx-auto hidden" alt="Captured Face Preview"/>
+            <input type="hidden" name="captured_image" id="captured_image">
+          </div>
+          <!-- Buttons -->
+          <div class="flex justify-center space-x-4 mt-4">
+            <button type="button" onclick="capture()" class="form-button bg-yellow-500 text-black px-4 py-2 rounded font-semibold hover:bg-yellow-600">📷 Capture</button>
+            <button type="submit" class="form-button bg-yellow-500 text-black px-4 py-2 rounded font-semibold hover:bg-yellow-600">Register</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-blue-900 text-white py-6">
+    <div class="container mx-auto text-center px-6">
+      <p>© 2025 ExamGuard. All rights reserved.</p>
+      <div class="flex justify-center space-x-4 mt-4">
+        <a href="#" class="hover:text-blue-300">Privacy Policy</a>
+        <a href="#" class="hover:text-blue-300">Terms of Service</a>
+        <a href="#" class="hover:text-blue-300">Contact Us</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+  <script>
+    const heading = document.querySelector('.heading');
+    heading.innerHTML = heading.textContent.replace(/\S/g, '<span class="letter">$&</span>');
+
+    gsap.from(".letter", {
+      duration: 0.8,
+      opacity: 0,
+      y: 20,
+      stagger: 0.05,
+      ease: "power2.out"
+    });
+    gsap.from(".register-form", {
+      duration: 1,
+      y: 50,
+      opacity: 0,
+      ease: "power2.out"
+    });
+    gsap.from(".form-input, .form-button, #webcam", {
+      duration: 0.8,
+      y: 30,
+      opacity: 0,
+      stagger: 0.2,
+      ease: "power2.out",
+      delay: 0.5
+    });
+    gsap.from("nav", {
+      duration: 1,
+      y: -50,
+      opacity: 0,
+      ease: "power2.out"
+    });
+
+    // Webcam logic
+    const webcam = document.getElementById('webcam');
+    const canvas = document.getElementById('canvas');
+    const capturedInput = document.getElementById('captured_image');
+    const preview = document.getElementById('capturedPreview');
+
+    navigator.mediaDevices.getUserMedia({ video: true })
+      .then(stream => {
+        webcam.srcObject = stream;
+      })
+      .catch(err => {
+        console.error('Webcam error:', err);
+        alert('Failed to access webcam. Please ensure camera access is allowed.');
+      });
+
+    function capture() {
+      const context = canvas.getContext('2d');
+      context.drawImage(webcam, 0, 0, canvas.width, canvas.height);
+      const dataURL = canvas.toDataURL('image/jpeg');
+      capturedInput.value = dataURL;
+      preview.src = dataURL;
+      preview.classList.remove("hidden");
+      alert('Face captured successfully. Now click Register.');
+    }
+  </script>
+</body>
+</html>
